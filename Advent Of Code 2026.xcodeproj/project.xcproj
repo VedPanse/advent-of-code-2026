@@ -11,7 +11,8 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "Advent Of Code 2026", "target-membership": [ "Advent Of Code 2026" ] },
+    { "kind": "folder", "path": "Advent Of Code 2026", "target-membership": [] },
+    { "path": "Advent Of Code 2026/day-1/p2.cpp", "target-membership": [ "Advent Of Code 2026/compile-sources" ] },
     {
       "kind": "group",
       "name": "Products",

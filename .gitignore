@@ -1,0 +1,26 @@
+# Local build outputs
+/build*/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+/compile_commands.json
+*.o
+*.obj
+*.dSYM/
+
+# Personal IDE state
+/.idea/
+**/xcuserdata/
+*.xcuserstate
+/DerivedData/
+
+# OS files and local credentials
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Keep personal puzzle inputs out of the repository
+**/input.txt
+**/input-*.txt
+/inputs/
