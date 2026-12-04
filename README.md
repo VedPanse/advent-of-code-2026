@@ -1,27 +1,69 @@
-![A snowy Christmas terminal for Advent of Code 2026](assets/christmas-terminal.svg)
+![Snowy Advent of Code 2026 terminal](assets/christmas-terminal.svg)
 
-# Advent of Code 2026 🎄
-
-### The elves have a problem. Apparently, I have a compiler.
+# Advent of Code 2026 · C++23
 
 [![C++ build](https://github.com/VedPanse/advent-of-code-2026/actions/workflows/build.yml/badge.svg)](https://github.com/VedPanse/advent-of-code-2026/actions/workflows/build.yml)
 ![C++23](https://img.shields.io/badge/C%2B%2B-23-00599C?logo=cplusplus&logoColor=white)
-[![Advent of Code 2026](https://img.shields.io/badge/Advent_of_Code-2026-0f0f23)](https://adventofcode.com/2026)
 
-My corner of **Advent of Code 2026**, written in C++23. A place for grid adventures, suspiciously large numbers, and the occasional `cout` that was absolutely essential five minutes ago.
+[Ved Panse](https://github.com/VedPanse)’s December coding notebook: implementations, unfinished attempts, and the data structures behind them. Built primarily in Xcode, with independent command-line builds for every part.
 
-The plan: read the puzzle, write something reasonable, open Part 2, reconsider what “reasonable” means.
+## What’s actually implemented
 
-— [Ved Panse](https://github.com/VedPanse)
+This repository contains C++23 programs organized by day. The descriptions below come from the current code; they do not claim official puzzle provenance or verified answers.
 
-![Festive star divider](assets/festive-divider.svg)
+| Day | Part 1 | Part 2 |
+| --- | --- | --- |
+| 1 | Counts integer frequencies and multiplies the three most frequent distinct values. | Multiplies the three least frequent distinct values. |
+| 2 | Tracks forward movement around the six-color cycle `roygbv`. | Greedily rearranges available colors by choosing the farthest available forward step, then scores the sequence. |
+| 3 | Counts axis-aligned squares by intersecting occupied columns across pairs of rows. | Uses a 90° rotation of a point-pair vector to locate the other two square corners. |
+| 4 | Finds the shortest repeating block compatible with known characters on each input token, then sums the lengths. | Concatenates the input tokens and finds one compatible block length for the entire string. |
+| 5–25 | Starter templates | Starter templates |
 
-## Pick a door 🚪
+These are implementations and experiments, not an earned-star tracker. No automated answer tests are included yet.
 
-All 25 days have a home, with `p1.cpp` and `p2.cpp` inside each. Some contain solution work; others are still waiting for their moment. Having a file is, unfortunately, not the same as earning a star.
+### A closer look: Day 3’s square geometry
+
+For two points A and B, the code computes their displacement `(dr, dc)`. Rotating that vector gives `(dc, -dr)`. Adding it to both endpoints produces the other two candidate corners:
+
+```text
+A ───── B
+│       │    displacement: (dr, dc)
+D ───── C    rotated offset: (dc, -dr)
+```
+
+Both candidates must exist in the occupied-point set. The implementation divides its final count by two to account for repeated detections. With T occupied points, the pair enumeration and ordered-set lookups take **O(T² log T) time**, with **O(T) storage**.
+
+### Current rough edges
+
+- Day 1 requires at least three distinct integers and a terminating `-1`; EOF can throw because input exceptions are enabled. Equal frequencies favor larger values.
+- Day 2 Part 2 is a greedy heuristic; the repository does not establish that it finds a global optimum.
+- Day 3 Part 2 needs an empty-input guard before its unsigned `size() - 1` loop bound.
+- Day 4 tries every candidate length and scans the string for each: **O(n²) worst-case time**, with **O(n) temporary storage**. Part 1 applies that work separately to each token.
+
+## Run a part
+
+**Xcode:** open `Advent Of Code 2026.xcodeproj`, select a scheme such as `day_4_part_1`, and press **⌘R**. Each of the 50 parts has its own target, so only one `main()` is linked into each executable.
+
+**Terminal:** requires CMake 4.3+, Make, and a compiler/standard library with the C++23 features used by the selected part.
+
+```sh
+cmake --preset debug
+cmake --build --preset debug --target day_4_part_1
+./build/debug/day_4_part_1
+```
+
+Or use `make run DAY=4 PART=1`. Run `make` to compile all parts. For optimized builds, use `cmake --preset release` followed by `cmake --build --preset release`.
+
+### Input setup matters
+
+Several implementations call `freopen()` with an absolute path to a local `input.txt`. Update that path to your input location before running. Shell redirection only works when the program reads standard input without replacing it through `freopen()`.
+
+Starter templates do not include parsing or puzzle logic. Personal IDE settings and build outputs are ignored; some input files have been explicitly committed. Puzzle statements are not bundled.
+
+## Browse the code
 
 <details>
-<summary><strong>Open the calendar · all 25 days</strong></summary>
+<summary>All 25 days · source links, not completion claims</summary>
 
 | Day | Part 1 | Part 2 |
 | --- | --- | --- |
@@ -53,66 +95,18 @@ All 25 days have a home, with `p1.cpp` and `p2.cpp` inside each. Some contain so
 
 </details>
 
-## Bring your own compiler
+## Project layout and build checks
 
-### Xcode: the big ▶ button approach
+- `Advent Of Code 2026/day-N/p1.cpp` and `p2.cpp`: independent programs.
+- `bits/stdc++.h`: local umbrella header for standard-library includes.
+- `template.txt`: contest-style starter with aliases and loop macros.
+- `CMakePresets.json`: debug, release, and generated-Xcode configurations.
+- `.github/workflows/build.yml`: compiles all parts on Linux and macOS.
 
-1. Open **`Advent Of Code 2026.xcodeproj`**.
-2. Pick a scheme in the toolbar, like **`day_7_part_1`**.
-3. Press **⌘R**. Investigate the number that appears.
+The build badge reports compilation status, not answer correctness. Local inputs, working assumptions, and incomplete algorithms still matter even when compilation passes.
 
-Every part has its own target and shared scheme. Fifty programs, fifty separate `main()` functions, no fight over who gets to start.
+CLion can open the root folder as a CMake project. `make xcode` generates an additional project under `build/xcode`; the native root project opens directly. The compatibility CMake target `Advent_Of_Code_2026` builds Day 1 Part 1.
 
-### Terminal: three lines to lift off
+![Christmas star divider](assets/festive-divider.svg)
 
-You’ll need **CMake 4.3+**, **Make**, and a **C++23 compiler**.
-
-```sh
-cmake --preset debug
-cmake --build --preset debug --target day_7_part_1
-./build/debug/day_7_part_1
-```
-
-Or take the shortcut:
-
-```sh
-make run DAY=7 PART=1
-```
-
-Some solutions read from an absolute path through `freopen()`. Update that path to your own input before running. For programs that read standard input directly, shell redirection works too:
-
-```sh
-./build/debug/day_7_part_1 < /path/to/input.txt
-```
-
-<details>
-<summary>More build buttons, fewer mysteries</summary>
-
-- **Build everything:** `make`, or `cmake --build --preset debug` after configuring.
-- **Release mode:** `cmake --preset release`, then `cmake --build --preset release`.
-- **CLion:** open this folder and choose the day/part CMake target.
-- **Generate another Xcode project:** `make xcode` puts the CMake version in `build/xcode`. The root Xcode project already works on its own.
-- **Original CMake target:** `Advent_Of_Code_2026` is another way to build Day 1 Part 1.
-
-</details>
-
-## What’s in the stocking?
-
-```text
-Advent Of Code 2026/
-├── day-1/ … day-25/
-│   ├── p1.cpp          # The first problem
-│   └── p2.cpp          # The plot twist
-├── bits/stdc++.h      # The standard-library guest list
-└── template.txt       # Start here, stare at the puzzle next
-```
-
-GitHub Actions builds every part on Linux and macOS. A green badge means the compiler is happy. The elves may still disagree with the answer.
-
-![Festive star divider](assets/festive-divider.svg)
-
-## Another December
-
-There’s also an [Advent of Code 2024 repo](https://github.com/VedPanse/advent-of-code-2024) for another round of “surely a brute-force solution will be fine.”
-
-Original puzzles live at [Advent of Code](https://adventofcode.com/2026). Source links above contain spoilers. You have been festively warned. 🎁
+Also in the workshop: [Advent of Code 2024](https://github.com/VedPanse/advent-of-code-2024).
