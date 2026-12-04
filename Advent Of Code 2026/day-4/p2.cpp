@@ -1,4 +1,4 @@
-// Day 4, Part 2
+// Day 4, Part 1
 
 #if defined(__GNUC__) && !defined(__clang__)
 #pragma GCC optimize ("Ofast,unroll-loops")
@@ -23,5 +23,35 @@ typedef vector<int> vi;
 
 signed main() {
     cin.tie(0)->sync_with_stdio(0);
-    cin.exceptions(cin.failbit);
+    freopen("/Users/vedpanse/Advent Of Code 2026/Advent Of Code 2026/day-4/input.txt", "r", stdin);
+
+    string s;
+    int ans = 0;
+
+    while (cin >> s) {
+        for (int k = 1; k <= s.size(); k++) {
+            string block(k, '?');
+            bool valid = true;
+
+            for (int i = 0; i < s.size(); i++) {
+                char color = s[i];
+
+                if (color == '?') continue;
+
+                char& slot = block[i % k];
+                if (slot != '?' && slot != color) {
+                    valid = false;
+                    break;
+                }
+
+                slot = color;
+            }
+            if (valid) {
+                ans += k;
+                break;
+            }
+        }
+    }
+
+    cout << ans << '\n';
 }

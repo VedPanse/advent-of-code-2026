@@ -24,3 +24,7 @@
 **/input.txt
 **/input-*.txt
 /inputs/
+
+# Compiled standalone puzzle executables
+**/day-*/p1
+**/day-*/p2

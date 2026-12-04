@@ -23,5 +23,60 @@ typedef vector<int> vi;
 
 signed main() {
     cin.tie(0)->sync_with_stdio(0);
-    cin.exceptions(cin.failbit);
+    freopen("/Users/vedpanse/Advent Of Code 2026/Advent Of Code 2026/day-3/input.txt", "r", stdin);
+
+    map<int, set<int>> lookup;
+    string s;
+    int row = 0;
+
+    while (cin >> s) {
+        for (int i = 0; i < s.size(); i++) {
+            if (s[i] == '#') {
+                if (lookup.find(row) != lookup.end()) {
+                    lookup[row].insert(i);
+                } else {
+                    lookup[row] = set<int>{i};
+                }
+            }
+        }
+        row++;
+    }
+
+    int count = 0;
+
+    rep (top, 0, row - 1) {
+        rep(bottom, top + 1, row)
+        {
+            int side = bottom - top;
+
+            // if lookup[top] and lookup[bottom] have intersections
+            // and we can find combination such that difference between two elements in lookup[top] == side
+            // and lookup[bottom] == side, count++
+            set<int> result;
+            set_intersection(
+                lookup[top].begin(),
+                lookup[top].end(),
+                lookup[bottom].begin(),
+                lookup[bottom].end(),
+                inserter(result, result.begin())
+                );
+
+            vector<int> res(result.begin(), result.end());
+
+            //cout << "for top: " << top << " | bottom: " << bottom << '\n';
+            //for (int i: res) cout << i << ' ';
+            //cout << '\n';
+
+            if (result.size() >= 2) {
+                // find two elements in result with abs(diff) == side
+                for (int left: result) {
+                    if (result.count(left + side)) {
+                        ++count;
+                    }
+                }
+            }
+        }
+    }
+
+    cout << count << '\n';
 }

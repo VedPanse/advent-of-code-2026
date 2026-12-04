@@ -1,7 +1,7 @@
-# Advent of Code 2026 · C++20
+# Advent of Code 2026 · C++23
 
 [![C++ build](https://github.com/VedPanse/advent-of-code-2026/actions/workflows/build.yml/badge.svg)](https://github.com/VedPanse/advent-of-code-2026/actions/workflows/build.yml)
-![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white)
+![C++23](https://img.shields.io/badge/C%2B%2B-23-00599C?logo=cplusplus&logoColor=white)
 ![Days scaffolded](https://img.shields.io/badge/days_scaffolded-25-blue)
 ![Part files](https://img.shields.io/badge/part_files-50-blue)
 [![Advent of Code](https://img.shields.io/badge/Advent_of_Code-2026-0f0f23)](https://adventofcode.com/2026)
@@ -12,7 +12,7 @@ Ved Panse’s **Advent of Code 2026 C++ repository**, organized by day and puzzl
 
 ## Build and run
 
-Requires a C++20 compiler and CMake 4.3 or newer.
+Requires a C++23 compiler and CMake 4.3 or newer.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -28,7 +28,7 @@ cmake --build build --parallel
 
 Each source has its own `main()` and builds as a separate executable. The original `Advent_Of_Code_2026` CMake target runs Day 1 Part 1.
 
-In **CLion**, open the root folder as a CMake project and choose the desired day/part target. In **Xcode**, open `Advent Of Code 2026.xcodeproj`; its current target compiles **Day 1 Part 2** only. To run another part in Xcode, change source membership so that exactly one part is compiled.
+In **CLion**, open the root folder as a CMake project and choose the desired day/part target. In **Xcode**, open `Advent Of Code 2026.xcodeproj`, choose a scheme such as `day_1_part_1` or `day_25_part_2`, and press **⌘R**. All 50 parts have independent targets and shared schemes. No source membership edits are needed.
 
 Input handling depends on the individual solution. The current Day 1 programs expect at least three distinct integers and a terminating `-1`.
 
@@ -82,6 +82,12 @@ The build workflow compiles all parts on Linux and macOS. Compilation checks do 
 
 ## About
 
-Maintained by [Ved Panse](https://github.com/VedPanse). This repository covers Advent of Code, C++20, algorithms, data structures, and daily programming puzzles.
+Maintained by [Ved Panse](https://github.com/VedPanse). This repository covers Advent of Code, C++23, algorithms, data structures, and daily programming puzzles.
 
 Puzzle statements and personal input files are not included. Visit [Advent of Code](https://adventofcode.com/) for the original puzzles.
+
+## Build presets and Make
+
+Use `cmake --preset debug` followed by `cmake --build --preset debug` for a debug build, or substitute `release` for an optimized build.
+
+`make` builds all parts. `make run DAY=1 PART=2` builds and runs one part. `make xcode` generates an additional CMake-managed Xcode project under `build/xcode`; the native project at the repository root opens directly without generation.
