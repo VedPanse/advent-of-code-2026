@@ -25,58 +25,34 @@ signed main() {
     cin.tie(0)->sync_with_stdio(0);
     freopen("/Users/vedpanse/Advent Of Code 2026/Advent Of Code 2026/day-3/input.txt", "r", stdin);
 
-    map<int, set<int>> lookup;
+    set<pii> trees;
     string s;
-    int row = 0;
+    int row = 0, count = 0;
 
     while (cin >> s) {
         for (int i = 0; i < s.size(); i++) {
-            if (s[i] == '#') {
-                if (lookup.find(row) != lookup.end()) {
-                    lookup[row].insert(i);
-                } else {
-                    lookup[row] = set<int>{i};
-                }
-            }
+            if (s[i] == '#')
+                trees.insert({row, i});
         }
+
         row++;
     }
 
-    int count = 0;
+    const vector<pii> tree_locations(trees.begin(), trees.end());
 
-    rep (top, 0, row - 1) {
-        rep(bottom, top + 1, row)
-        {
-            int side = bottom - top;
+    for (int i = 0; i < tree_locations.size() - 1; i++) {
+        for (int j = i + 1; j < tree_locations.size(); j++) {
+            pii A = tree_locations[i];
+            pii B = tree_locations[j];
 
-            // if lookup[top] and lookup[bottom] have intersections
-            // and we can find combination such that difference between two elements in lookup[top] == side
-            // and lookup[bottom] == side, count++
-            set<int> result;
-            set_intersection(
-                lookup[top].begin(),
-                lookup[top].end(),
-                lookup[bottom].begin(),
-                lookup[bottom].end(),
-                inserter(result, result.begin())
-                );
+            int dc = B.second - A.second, dr = B.first - A.first;
 
-            vector<int> res(result.begin(), result.end());
-
-            //cout << "for top: " << top << " | bottom: " << bottom << '\n';
-            //for (int i: res) cout << i << ' ';
-            //cout << '\n';
-
-            if (result.size() >= 2) {
-                // find two elements in result with abs(diff) == side
-                for (int left: result) {
-                    if (result.count(left + side)) {
-                        ++count;
-                    }
-                }
-            }
+            pii l_A = {A.first + dc, A.second - dr};
+            pii l_B = {B.first + dc, B.second - dr};
+            if (trees.find(l_A) != trees.end() && trees.find(l_B) != trees.end()) count++;
         }
     }
 
+    count /= 2;
     cout << count << '\n';
 }
